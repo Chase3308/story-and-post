@@ -4,6 +4,8 @@ Done-for-you social content for contractors and tradespeople.
 
 Static landing page for GitHub Pages. No build step.
 
+The How It Works section includes an interactive Process Cycle / Hub & Spoke diagram. No extra libraries.
+
 Live URL (after Pages is enabled on `main` / root):  
 https://chase3308.github.io/story-and-post/
 
@@ -39,7 +41,7 @@ If `ONBOARDING_CHECKOUT_URL` is empty, the button opens a callback form that sen
 
 ## Contractor reels
 
-Drop the six vertical MP4s into `assets/reels/` using these exact names:
+The six vertical contractor reels live in `assets/reels/` under these exact names:
 
 | File | Trade |
 | --- | --- |
@@ -50,7 +52,7 @@ Drop the six vertical MP4s into `assets/reels/` using these exact names:
 | `05-hvac-crew-already-working.mp4` | HVAC Tech |
 | `06-landscaper-no-studio.mp4` | Landscaper |
 
-Until those files are committed, the carousel shows poster stills from the same clips.
+If a file is missing, that card falls back to its poster still.
 
 ## Contact
 

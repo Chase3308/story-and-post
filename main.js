@@ -67,6 +67,7 @@
   }
 
   setupReels();
+  setupJourney();
 
   function renderVsl(url) {
     if (!url) {
@@ -120,6 +121,135 @@
     modal.hidden = true;
   }
 
+  function setupJourney() {
+    const root = document.getElementById("how-it-works");
+    if (!root) return;
+
+    const stages = [
+      {
+        kicker: "Stage 01",
+        title: "Job-Site Capture",
+        badge: "15 sec/clip",
+        you: "Field crew drops raw phone clips into 1 bookmarkable no-login folder.",
+        us: "We send simple shot notes and keep the drop folder ready from the truck.",
+        out: "A clean batch of real job-site clips, ready to edit.",
+      },
+      {
+        kicker: "Stage 02",
+        title: "Human + AI Edit",
+        badge: "48–72 hrs",
+        you: "Nothing, unless we ask for one missing angle or a clearer clip.",
+        us: "AI sorts clips and drafts hooks and captions. Human editors polish quality.",
+        out: "Finished Reels, carousels, and posts that still look like your crew.",
+      },
+      {
+        kicker: "Stage 03",
+        title: "5-Min Approval",
+        badge: "5 min/week",
+        you: "Owner taps Approve or leaves a quick tweak on one visual page.",
+        us: "We line up the week’s posts and hold anything you want changed.",
+        out: "A signed-off set of posts, ready to go live.",
+      },
+      {
+        kicker: "Stage 04",
+        title: "Publish & Reach",
+        badge: "Automated",
+        you: "Keep doing the work. No posting, caption writing, or link tracking.",
+        us: "Posted to Instagram with captions, hooks, and tracked links.",
+        out: "Local homeowners see real jobs from a crew they can trust.",
+      },
+      {
+        kicker: "Stage 05",
+        title: "Leads & Next Cycle",
+        badge: "Ongoing",
+        you: "Answer the calls, DMs, and estimate requests that come in.",
+        us: "Tracked calls, DMs, and estimates feed next month’s capture prompts.",
+        out: "Booked estimates, plus a clearer shot list for the next cycle.",
+      },
+    ];
+
+    const nodes = Array.from(root.querySelectorAll(".journey-node"));
+    const arcs = Array.from(root.querySelectorAll(".cycle-arc"));
+    const spokes = Array.from(root.querySelectorAll(".spoke"));
+    const svg = root.querySelector(".journey-svg");
+    const picks = Array.from(root.querySelectorAll("[data-stage-pick]"));
+    const toggleButtons = Array.from(root.querySelectorAll("[data-view]"));
+    let activeStage = 0;
+    let view = "cycle";
+
+    function setView(nextView) {
+      view = nextView;
+      const isCycle = view === "cycle";
+      svg.classList.toggle("is-cycle", isCycle);
+      svg.classList.toggle("is-hub", !isCycle);
+      toggleButtons.forEach(function (btn) {
+        const on = btn.getAttribute("data-view") === view;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      paintStage(activeStage);
+    }
+
+    function paintStage(index) {
+      activeStage = index;
+      nodes.forEach(function (node, i) {
+        const on = i === index;
+        node.classList.toggle("is-active", on);
+        node.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      picks.forEach(function (pick, i) {
+        pick.classList.toggle("is-active", i === index);
+      });
+      arcs.forEach(function (arc, i) {
+        const on = view === "cycle" && i === index;
+        arc.classList.toggle("is-active", on);
+        arc.setAttribute(
+          "marker-end",
+          on ? "url(#cycle-arrow-active)" : "url(#cycle-arrow)"
+        );
+      });
+      spokes.forEach(function (spoke, i) {
+        spoke.classList.toggle("is-active", view === "hub" && i === index);
+      });
+
+      const stage = stages[index];
+      document.getElementById("journey-kicker").textContent = stage.kicker;
+      document.getElementById("journey-title").textContent = stage.title;
+      document.getElementById("journey-badge").textContent = stage.badge;
+      document.getElementById("journey-you").textContent = stage.you;
+      document.getElementById("journey-us").textContent = stage.us;
+      document.getElementById("journey-out").textContent = stage.out;
+    }
+
+    toggleButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setView(btn.getAttribute("data-view"));
+      });
+    });
+
+    nodes.forEach(function (node) {
+      function activate() {
+        paintStage(Number(node.getAttribute("data-stage")));
+      }
+      node.addEventListener("click", activate);
+      node.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    picks.forEach(function (pick) {
+      pick.addEventListener("click", function () {
+        paintStage(Number(pick.getAttribute("data-stage-pick")));
+      });
+    });
+
+    setView("cycle");
+    paintStage(0);
+  }
+
   function setupReels() {
     const track = document.getElementById("reel-track");
     if (!track) return;
@@ -151,16 +281,21 @@
 
       function markMissing() {
         card.classList.add("is-missing");
+        card.classList.remove("is-ready");
         if (playBtn) playBtn.disabled = true;
         if (soundBtn) soundBtn.disabled = true;
       }
 
+      function markReady() {
+        card.classList.remove("is-missing");
+        card.classList.add("is-ready");
+        if (playBtn) playBtn.disabled = false;
+        if (soundBtn) soundBtn.disabled = false;
+      }
+
       video.addEventListener("error", markMissing);
-      video.addEventListener("loadeddata", function () {
-        if (!card.classList.contains("is-missing")) {
-          card.classList.add("is-ready");
-        }
-      });
+      video.addEventListener("loadeddata", markReady);
+      video.addEventListener("canplay", markReady);
       const source = video.querySelector("source");
       if (source) {
         source.addEventListener("error", markMissing);
@@ -171,7 +306,9 @@
           if (!res.ok) markMissing();
           else video.load();
         })
-        .catch(markMissing);
+        .catch(function () {
+          video.load();
+        });
 
       playBtn?.addEventListener("click", function () {
         if (card.classList.contains("is-missing")) return;
@@ -184,7 +321,9 @@
               if (otherPlay) otherPlay.textContent = "Play";
             }
           });
-          video.play().catch(markMissing);
+          video.play().catch(function () {
+            playBtn.textContent = "Play";
+          });
           playBtn.textContent = "Pause";
         } else {
           video.pause();

@@ -39,7 +39,7 @@
       <div class="wrap nav-inner">
         <a class="wordmark" href="#top">Story&amp;Post</a>
         <nav class="nav-links" aria-label="Page">
-          <a href="#how">How It Works</a>
+          <a href="#how-it-works">How It Works</a>
           <a href="#reels">Contractor Clips</a>
           <a href="#objections">FAQ</a>
         </nav>
@@ -60,47 +60,118 @@
         <div class="vsl-frame" id="vsl-mount"></div>
       </section>
 
-      <section class="section wrap" id="how">
-        <h2>How a month actually works</h2>
+      <section class="section wrap" id="how-it-works">
+        <span id="how" class="anchor-alias" aria-hidden="true"></span>
+        <h2>How It Works</h2>
         <p class="lede">
-          Quality image capture is the main thing. Real crews, real job sites, natural light. The rest of the month is a simple support process around that.
+          Your crew already shoots the work. This is the monthly loop that turns those clips into booked estimates. Tap a stage to see who does what.
         </p>
-        <div class="breakdown">
-          <article class="break-card">
-            <span>01 · Capture</span>
-            <h3>Real job-site footage comes first</h3>
-            <p>
-              People hire people they trust. We want clean framing, natural light, and clear audio from the work your crew is already doing. Stock ads and studio scripts do not build that trust.
-            </p>
-          </article>
-          <article class="break-card">
-            <span>02 · Drop folder</span>
-            <h3>One no-login folder from the truck</h3>
-            <p>
-              Your crew gets simple shot notes and one bookmarkable drop folder. Fifteen seconds from the truck, no app to learn. If you want a guided session, we tell you exactly where to stand.
-            </p>
-          </article>
-          <article class="break-card">
-            <span>03 · AI behind the scenes</span>
-            <h3>AI sorts, drafts, and speeds the edit</h3>
-            <p>
-              We use AI to sort raw clips, draft hooks and captions, and keep publishing consistent. That is how this stays $2,000 to $5,000 a month. A human still reviews every post.
-            </p>
-          </article>
-          <article class="break-card">
-            <span>04 · Approval</span>
-            <h3>Five-minute weekly approval</h3>
-            <p>
-              You review the finished Reels, carousels, and posts on one simple page. Nothing goes live until you say it looks like your company.
-            </p>
-          </article>
-          <article class="break-card">
-            <span>05 · Leads</span>
-            <h3>Published and tracked to calls</h3>
-            <p>
-              We post on schedule, handle captions and links, and show you what is actually bringing in calls and estimate requests.
-            </p>
-          </article>
+
+        <div class="journey-toggle" role="tablist" aria-label="Journey diagram view">
+          <button class="journey-toggle-btn is-active" type="button" role="tab" id="view-cycle" aria-selected="true" aria-controls="journey-graphic" data-view="cycle">Process Cycle</button>
+          <button class="journey-toggle-btn" type="button" role="tab" id="view-hub" aria-selected="false" aria-controls="journey-graphic" data-view="hub">Hub &amp; Spoke</button>
+        </div>
+
+        <div class="journey" id="journey-graphic">
+          <div class="journey-graphic-wrap">
+            <svg class="journey-svg is-cycle" viewBox="0 0 800 800" role="img" aria-labelledby="journey-svg-title journey-svg-desc">
+              <title id="journey-svg-title">Story&amp;Post client journey</title>
+              <desc id="journey-svg-desc">Five stages around a central hub. Select a stage to read the details.</desc>
+              <defs>
+                <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#c9c0b0"></path>
+                </marker>
+                <marker id="cycle-arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#c25e28"></path>
+                </marker>
+              </defs>
+
+              <g class="cycle-layer">
+                <circle class="cycle-track" cx="400" cy="400" r="198"></circle>
+                <path class="cycle-arc" data-arc="0" d="M 461.2 211.7 A 198 198 0 0 1 560.2 283.6" marker-end="url(#cycle-arrow)"></path>
+                <path class="cycle-arc" data-arc="1" d="M 598.0 400.0 A 198 198 0 0 1 560.2 516.4" marker-end="url(#cycle-arrow)"></path>
+                <path class="cycle-arc" data-arc="2" d="M 461.2 588.3 A 198 198 0 0 1 338.8 588.3" marker-end="url(#cycle-arrow)"></path>
+                <path class="cycle-arc" data-arc="3" d="M 239.8 516.4 A 198 198 0 0 1 202.0 400.0" marker-end="url(#cycle-arrow)"></path>
+                <path class="cycle-arc" data-arc="4" d="M 239.8 283.6 A 198 198 0 0 1 338.8 211.7" marker-end="url(#cycle-arrow)"></path>
+              </g>
+
+              <g class="spoke-layer">
+                <line class="spoke" data-spoke="0" x1="400" y1="282" x2="400" y2="244"></line>
+                <line class="spoke" data-spoke="1" x1="512.2" y1="363.5" x2="548.4" y2="351.8"></line>
+                <line class="spoke" data-spoke="2" x1="469.4" y1="495.5" x2="491.7" y2="526.2"></line>
+                <line class="spoke" data-spoke="3" x1="330.6" y1="495.5" x2="308.3" y2="526.2"></line>
+                <line class="spoke" data-spoke="4" x1="287.8" y1="363.5" x2="251.6" y2="351.8"></line>
+              </g>
+
+              <g class="journey-hub">
+                <circle cx="400" cy="400" r="112"></circle>
+                <text class="hub-copy hub-copy-cycle" x="400" y="372" text-anchor="middle">
+                  <tspan x="400" dy="0">Booked</tspan>
+                  <tspan x="400" dy="28">Estimates</tspan>
+                  <tspan class="hub-sub" x="400" dy="26">5 min/week from you</tspan>
+                </text>
+                <text class="hub-copy hub-copy-spoke" x="400" y="388" text-anchor="middle">
+                  <tspan x="400" dy="0">Real Job-Site</tspan>
+                  <tspan x="400" dy="24">Capture &amp; Crew</tspan>
+                </text>
+              </g>
+
+              <g class="journey-node is-active" data-stage="0" tabindex="0" role="button" aria-pressed="true" aria-label="Stage 1, Job-Site Capture">
+                <circle cx="400" cy="202" r="42"></circle>
+                <text class="node-num" x="400" y="208" text-anchor="middle">1</text>
+                <text class="node-label" x="400" y="122" text-anchor="middle">Capture</text>
+              </g>
+              <g class="journey-node" data-stage="1" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 2, Human + AI Edit">
+                <circle cx="588.3" cy="338.8" r="42"></circle>
+                <text class="node-num" x="588.3" y="344.8" text-anchor="middle">2</text>
+                <text class="node-label" x="664.4" y="314.1" text-anchor="middle">Edit</text>
+              </g>
+              <g class="journey-node" data-stage="2" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 3, 5-Min Approval">
+                <circle cx="516.4" cy="560.2" r="42"></circle>
+                <text class="node-num" x="516.4" y="566.2" text-anchor="middle">3</text>
+                <text class="node-label" x="563.4" y="624.9" text-anchor="middle">Approve</text>
+              </g>
+              <g class="journey-node" data-stage="3" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 4, Publish &amp; Reach">
+                <circle cx="283.6" cy="560.2" r="42"></circle>
+                <text class="node-num" x="283.6" y="566.2" text-anchor="middle">4</text>
+                <text class="node-label" x="236.6" y="624.9" text-anchor="middle">Publish</text>
+              </g>
+              <g class="journey-node" data-stage="4" tabindex="0" role="button" aria-pressed="false" aria-label="Stage 5, Leads &amp; Next Cycle">
+                <circle cx="211.7" cy="338.8" r="42"></circle>
+                <text class="node-num" x="211.7" y="344.8" text-anchor="middle">5</text>
+                <text class="node-label" x="135.6" y="314.1" text-anchor="middle">Leads</text>
+              </g>
+            </svg>
+            <div class="journey-stage-picks" role="list">
+              <button type="button" data-stage-pick="0" class="is-active">1 · Capture</button>
+              <button type="button" data-stage-pick="1">2 · Edit</button>
+              <button type="button" data-stage-pick="2">3 · Approve</button>
+              <button type="button" data-stage-pick="3">4 · Publish</button>
+              <button type="button" data-stage-pick="4">5 · Leads</button>
+            </div>
+          </div>
+
+          <aside class="journey-detail" id="journey-detail" aria-live="polite">
+            <p class="journey-kicker" id="journey-kicker">Stage 01</p>
+            <div class="journey-detail-head">
+              <h3 id="journey-title">Job-Site Capture</h3>
+              <span class="journey-badge" id="journey-badge">15 sec/clip</span>
+            </div>
+            <dl>
+              <div>
+                <dt>What you / your crew do</dt>
+                <dd id="journey-you">Field crew drops raw phone clips into 1 bookmarkable no-login folder.</dd>
+              </div>
+              <div>
+                <dt>What Story&amp;Post handles</dt>
+                <dd id="journey-us">We send simple shot notes and keep the drop folder ready from the truck.</dd>
+              </div>
+              <div>
+                <dt>What comes out</dt>
+                <dd id="journey-out">A clean batch of real job-site clips, ready to edit.</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
 
