@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Story&amp;Post — Hate social media? Drop clips, get leads. Book a call.</title>
+    <meta
+      name="description"
+      content="Done-for-you social content for contractors. Drop raw job-site clips in one folder. We turn them into posts that make the phone ring."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      /* Story&Post page config — edit these two values, then commit.
+         VSL_EMBED_URL: YouTube, Vimeo, or direct MP4 URL for the founder overview.
+         ONBOARDING_CHECKOUT_URL: Stripe Payment Link or booking URL.
+         Leave ONBOARDING_CHECKOUT_URL empty to use the mailto callback form. */
+      const VSL_EMBED_URL = "";
+      const ONBOARDING_CHECKOUT_URL = "";
+      const FALLBACK_MAILTO =
+        "mailto:chase@arringtonmedia.com?subject=Story%26Post%20Onboarding";
+      window.STORY_POST = {
+        VSL_EMBED_URL,
+        ONBOARDING_CHECKOUT_URL,
+        FALLBACK_MAILTO,
+      };
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="wordmark" href="#top">Story&amp;Post</a>
+        <nav class="nav-links" aria-label="Page">
+          <a href="#how">How It Works</a>
+          <a href="#reels">Contractor Clips</a>
+          <a href="#objections">FAQ</a>
+        </nav>
+        <a class="btn btn-primary btn-small" href="#start" data-checkout>Schedule Onboarding</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" id="top">
+        <p class="kicker">For contractors and tradespeople</p>
+        <h1>Hate social media?<br />Drop clips, get leads.<br />Book a call.</h1>
+        <p class="subhead">
+          Done-for-you social: crew job-site clips become booked estimates. Real human capture and support, backed by AI, at <span class="nowrap">$2K–$5K/mo</span>. Homeowners check Instagram before they call—put those camera rolls to work this&nbsp;week.
+        </p>
+      </section>
+
+      <section class="vsl-section wrap" id="overview" aria-label="Founder overview video">
+        <div class="vsl-frame" id="vsl-mount"></div>
+      </section>
+
+      <section class="section wrap" id="how">
+        <h2>How a month actually works</h2>
+        <p class="lede">
+          Quality image capture is the main thing. Real crews, real job sites, natural light. The rest of the month is a simple support process around that.
+        </p>
+        <div class="breakdown">
+          <article class="break-card">
+            <span>01 · Capture</span>
+            <h3>Real job-site footage comes first</h3>
+            <p>
+              People hire people they trust. We want clean framing, natural light, and clear audio from the work your crew is already doing. Stock ads and studio scripts do not build that trust.
+            </p>
+          </article>
+          <article class="break-card">
+            <span>02 · Drop folder</span>
+            <h3>One no-login folder from the truck</h3>
+            <p>
+              Your crew gets simple shot notes and one bookmarkable drop folder. Fifteen seconds from the truck, no app to learn. If you want a guided session, we tell you exactly where to stand.
+            </p>
+          </article>
+          <article class="break-card">
+            <span>03 · AI behind the scenes</span>
+            <h3>AI sorts, drafts, and speeds the edit</h3>
+            <p>
+              We use AI to sort raw clips, draft hooks and captions, and keep publishing consistent. That is how this stays $2,000 to $5,000 a month. A human still reviews every post.
+            </p>
+          </article>
+          <article class="break-card">
+            <span>04 · Approval</span>
+            <h3>Five-minute weekly approval</h3>
+            <p>
+              You review the finished Reels, carousels, and posts on one simple page. Nothing goes live until you say it looks like your company.
+            </p>
+          </article>
+          <article class="break-card">
+            <span>05 · Leads</span>
+            <h3>Published and tracked to calls</h3>
+            <p>
+              We post on schedule, handle captions and links, and show you what is actually bringing in calls and estimate requests.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="start">
+        <div class="cta-block">
+          <h2>Ready to put the crew's camera rolls to work?</h2>
+          <div class="cta-meta">
+            <span>$2,000–$5,000 / month</span>
+            <span>No studio days required</span>
+            <span>Dallas–Fort Worth and beyond</span>
+          </div>
+          <p>
+            Schedule onboarding, pay the setup fee, and we will get your Instagram connected and your drop folder in the crew group chat.
+          </p>
+          <a class="btn btn-primary" href="#start" data-checkout>Schedule Onboarding &amp; Pay Setup Fee</a>
+          <p class="cta-note">
+            Checkout link goes in <code>ONBOARDING_CHECKOUT_URL</code> at the top of <code>index.html</code>.
+            Until then, <button type="button" data-open-callback>request a callback</button>
+            or email <a href="mailto:chase@arringtonmedia.com">chase@arringtonmedia.com</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section wrap" id="reels">
+        <div class="reels-head">
+          <div>
+            <h2>Straight from the trades</h2>
+            <p class="lede">Six short clips. Same job-site reality your customers already believe.</p>
+          </div>
+          <div class="reel-nav">
+            <button class="icon-btn" id="reel-prev" type="button" aria-label="Previous contractor clip">‹</button>
+            <button class="icon-btn" id="reel-next" type="button" aria-label="Next contractor clip">›</button>
+          </div>
+        </div>
+
+        <div class="reel-track" id="reel-track">
+          <article class="reel-card">
+            <div class="reel-media">
+              <span class="reel-badge">General Contractor</span>
+              <img src="assets/posters/01-general-contractor.jpg" alt="General contractor on a wood-framing job site" />
+              <video preload="metadata" poster="assets/posters/01-general-contractor.jpg" playsinline>
+                <source src="assets/reels/01-general-contractor-2k-month.mp4" type="video/mp4" />
+              </video>
+              <p class="reel-missing">Clip file coming soon</p>
+              <div class="reel-controls">
+                <button type="button" data-play>Play</button>
+                <button type="button" data-sound>Sound</button>
+              </div>
+            </div>
+            <blockquote>“I know how to run a job site. I don't want to learn how to edit Reels. If my guys can drop a 15-second phone clip in a folder and somebody turns that into booked estimates, take my two thousand dollars a month.”</blockquote>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-media">
+              <span class="reel-badge">Roofer</span>
+              <img src="assets/posters/02-roofer.jpg" alt="Roofer standing by a work truck" />
+              <video preload="metadata" poster="assets/posters/02-roofer.jpg" playsinline>
+                <source src="assets/reels/02-roofer-just-get-me-work.mp4" type="video/mp4" />
+              </video>
+              <p class="reel-missing">Clip file coming soon</p>
+              <div class="reel-controls">
+                <button type="button" data-play>Play</button>
+                <button type="button" data-sound>Sound</button>
+              </div>
+            </div>
+            <blockquote>“I didn't build a trade business to dance on Instagram. Tell me where to stand if you need me, and if you don't even need me on camera, even better. Just get me work.”</blockquote>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-media">
+              <span class="reel-badge">Plumber</span>
+              <img src="assets/posters/03-plumber.jpg" alt="Plumber on a residential rough-in" />
+              <video preload="metadata" poster="assets/posters/03-plumber.jpg" playsinline>
+                <source src="assets/reels/03-plumber-phone-to-ring.mp4" type="video/mp4" />
+              </video>
+              <p class="reel-missing">Clip file coming soon</p>
+              <div class="reel-controls">
+                <button type="button" data-play>Play</button>
+                <button type="button" data-sound>Sound</button>
+              </div>
+            </div>
+            <blockquote>“I don't want to be an influencer. I want the phone to ring.”</blockquote>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-media">
+              <span class="reel-badge">Electrician</span>
+              <img src="assets/posters/04-electrician.jpg" alt="Electrician beside a residential breaker panel" />
+              <video preload="metadata" poster="assets/posters/04-electrician.jpg" playsinline>
+                <source src="assets/reels/04-electrician-camera-rolls.mp4" type="video/mp4" />
+              </video>
+              <p class="reel-missing">Clip file coming soon</p>
+              <div class="reel-controls">
+                <button type="button" data-play>Play</button>
+                <button type="button" data-sound>Sound</button>
+              </div>
+            </div>
+            <blockquote>“My guys are already on the job site. Put their camera rolls to work.”</blockquote>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-media">
+              <span class="reel-badge">HVAC Tech</span>
+              <img src="assets/posters/05-hvac.jpg" alt="HVAC technician beside a backyard condenser" />
+              <video preload="metadata" poster="assets/posters/05-hvac.jpg" playsinline>
+                <source src="assets/reels/05-hvac-crew-already-working.mp4" type="video/mp4" />
+              </video>
+              <p class="reel-missing">Clip file coming soon</p>
+              <div class="reel-controls">
+                <button type="button" data-play>Play</button>
+                <button type="button" data-sound>Sound</button>
+              </div>
+            </div>
+            <blockquote>“My crew is already out there doing great work every single day. The only reason nobody sees it is because I don't have time to post it.”</blockquote>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-media">
+              <span class="reel-badge">Landscaper</span>
+              <img src="assets/posters/06-landscaper.jpg" alt="Landscaper on a backyard hardscape install" />
+              <video preload="metadata" poster="assets/posters/06-landscaper.jpg" playsinline>
+                <source src="assets/reels/06-landscaper-no-studio.mp4" type="video/mp4" />
+              </video>
+              <p class="reel-missing">Clip file coming soon</p>
+              <div class="reel-controls">
+                <button type="button" data-play>Play</button>
+                <button type="button" data-sound>Sound</button>
+              </div>
+            </div>
+            <blockquote>“Every marketing guy wants me to sit in a studio for half a day and read a script. No thanks. Here's our Instagram login, here's a folder of clips from my guys in the field, go turn it into leads.”</blockquote>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap" id="objections">
+        <h2>Straight answers</h2>
+        <p class="lede">The questions contractors actually ask before they book.</p>
+        <div class="objections">
+          <article class="objection">
+            <h3>“I don't want to be on camera or dance on Instagram.”</h3>
+            <p>
+              You do not have to. Most months the footage is your crew doing the work. If we need you for a short clip, we tell you where to stand and what to say. No dancing. No influencer routine.
+            </p>
+          </article>
+          <article class="objection">
+            <h3>“My crew is busy—they won't learn another app.”</h3>
+            <p>
+              They do not learn an app. They open one bookmarkable folder, drop a 15-second phone clip, and get back to the job. No login. No editing. No posting.
+            </p>
+          </article>
+          <article class="objection">
+            <h3>“Is this going to look like fake AI slop?”</h3>
+            <p>
+              No. The footage is real people on real job sites. AI helps us sort clips, draft captions, and keep the calendar full. A person still cuts, reviews, and approves every post before it goes out.
+            </p>
+          </article>
+          <article class="objection">
+            <h3>“Why pay $2K–$5K/mo instead of a freelancer or big agency?”</h3>
+            <p>
+              A freelancer usually needs you to feed them finished ideas. A big agency sells studio days and retainers you do not need. This sits in the middle: done-for-you posting from the work you already shoot, at a price a trade shop can carry.
+            </p>
+          </article>
+          <article class="objection">
+            <h3>“How fast can we actually get started?”</h3>
+            <p>
+              Onboarding is about ten minutes from the truck: sign, connect Instagram, forward the upload link to the crew chat, and run a two-minute test drop. After that, the weekly rhythm starts.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        Story&amp;Post by Arrington Media · Dallas–Fort Worth, TX ·
+        <a href="mailto:chase@arringtonmedia.com">chase@arringtonmedia.com</a>
+      </div>
+    </footer>
+
+    <div class="modal" id="callback-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="callback-title">
+        <h2 id="callback-title">Request a callback</h2>
+        <p>No checkout link is set yet. Send your info and Chase will call you back.</p>
+        <form id="callback-form">
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" required /></label>
+          <label>
+            Trade
+            <select name="trade">
+              <option>General Contractor</option>
+              <option>Roofer</option>
+              <option>Plumber</option>
+              <option>Electrician</option>
+              <option>HVAC Tech</option>
+              <option>Landscaper</option>
+              <option>Other trade</option>
+            </select>
+          </label>
+          <label>Notes <textarea name="notes" placeholder="Best time to call, city, crew size"></textarea></label>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-close-callback>Cancel</button>
+            <button class="btn btn-primary" type="submit">Email Chase</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
