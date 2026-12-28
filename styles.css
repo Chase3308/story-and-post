@@ -184,7 +184,61 @@ a {
 }
 
 .vsl-section {
-  padding: 8px 0 56px;
+  padding: 4px 0 56px;
+}
+
+.vsl-card {
+  padding: 22px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(194, 94, 40, 0.08), transparent 46%),
+    var(--bg-raise);
+  box-shadow: var(--shadow);
+}
+
+.vsl-copy {
+  margin: 0 auto 18px;
+  max-width: 40rem;
+  text-align: center;
+}
+
+.vsl-copy .kicker {
+  margin-bottom: 10px;
+}
+
+.vsl-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.vsl-copy h2 {
+  margin: 0;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.vsl-duration {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(194, 94, 40, 0.12);
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.vsl-lede {
+  margin: 12px auto 0;
+  max-width: 36rem;
+  color: var(--muted);
 }
 
 .vsl-frame {
@@ -194,44 +248,15 @@ a {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: #1c1917;
-  box-shadow: var(--shadow);
+  box-shadow: 0 10px 28px rgba(24, 24, 27, 0.12);
 }
 
-.vsl-frame iframe,
 .vsl-frame video {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.vsl-placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
-  color: #f5efe6;
-  background:
-    linear-gradient(180deg, rgba(24, 24, 27, 0.18), rgba(24, 24, 27, 0.72)),
-    repeating-linear-gradient(
-      90deg,
-      #292524 0 18px,
-      #1c1917 18px 36px
-    );
-}
-
-.vsl-placeholder strong {
-  display: block;
-  font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  letter-spacing: -0.03em;
-}
-
-.vsl-placeholder span {
-  display: block;
-  margin-top: 8px;
-  color: #e7e0d4;
+  object-fit: contain;
+  background: #1c1917;
 }
 
 .section {
@@ -771,6 +796,10 @@ a {
 
   .hero {
     padding-top: 56px;
+  }
+
+  .vsl-card {
+    padding: 28px 24px 24px;
   }
 
   .reel-card {

@@ -17,16 +17,14 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      /* Story&Post page config — edit these two values, then commit.
-         VSL_EMBED_URL: YouTube, Vimeo, or direct MP4 URL for the founder overview.
+      /* Story&Post page config — edit this value, then commit.
          ONBOARDING_CHECKOUT_URL: Stripe Payment Link or booking URL.
-         Leave ONBOARDING_CHECKOUT_URL empty to use the mailto callback form. */
-      const VSL_EMBED_URL = "";
+         Leave ONBOARDING_CHECKOUT_URL empty to use the mailto callback form.
+         The founder VSL is the local file assets/video/founder-vsl.mp4. */
       const ONBOARDING_CHECKOUT_URL = "";
       const FALLBACK_MAILTO =
         "mailto:chase@arringtonmedia.com?subject=Story%26Post%20Onboarding";
       window.STORY_POST = {
-        VSL_EMBED_URL,
         ONBOARDING_CHECKOUT_URL,
         FALLBACK_MAILTO,
       };
@@ -39,6 +37,7 @@
       <div class="wrap nav-inner">
         <a class="wordmark" href="#top">Story&amp;Post</a>
         <nav class="nav-links" aria-label="Page">
+          <a href="#overview">Watch</a>
           <a href="#how-it-works">How It Works</a>
           <a href="#reels">Contractor Clips</a>
           <a href="#objections">FAQ</a>
@@ -56,8 +55,34 @@
         </p>
       </section>
 
-      <section class="vsl-section wrap" id="overview" aria-label="Founder overview video">
-        <div class="vsl-frame" id="vsl-mount"></div>
+      <section class="vsl-section wrap" id="overview" aria-labelledby="vsl-heading">
+        <div class="vsl-card">
+          <div class="vsl-copy">
+            <p class="kicker">Watch the 3-Minute Breakdown</p>
+            <div class="vsl-heading-row">
+              <h2 id="vsl-heading">Turn Jobsite Footage Into Leads</h2>
+              <span class="vsl-duration">3:07</span>
+            </div>
+            <p class="vsl-lede">
+              Chase walks through how Story&amp;Post turns crew camera rolls into booked estimates—no studio days, no dancing on Instagram.
+            </p>
+          </div>
+          <div class="vsl-frame">
+            <video
+              id="founder-vsl"
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/video/founder-vsl-poster.jpg"
+              aria-label="Story&amp;Post founder overview, 3 minutes 7 seconds"
+            >
+              <source src="assets/video/founder-vsl.mp4" type="video/mp4" />
+              Your browser does not support this video. Email
+              <a href="mailto:chase@arringtonmedia.com">chase@arringtonmedia.com</a>
+              for the founder overview.
+            </video>
+          </div>
+        </div>
       </section>
 
       <section class="section wrap" id="how-it-works">

@@ -1,15 +1,9 @@
 (function () {
   const config = window.STORY_POST || {};
-  const vslUrl = (config.VSL_EMBED_URL || "").trim();
   const checkoutUrl = (config.ONBOARDING_CHECKOUT_URL || "").trim();
   const fallbackMailto =
     config.FALLBACK_MAILTO ||
     "mailto:chase@arringtonmedia.com?subject=Story%26Post%20Onboarding";
-
-  const vslMount = document.getElementById("vsl-mount");
-  if (vslMount) {
-    vslMount.replaceChildren(renderVsl(vslUrl));
-  }
 
   document.querySelectorAll("[data-checkout]").forEach(function (el) {
     el.addEventListener("click", function (event) {
@@ -68,46 +62,6 @@
 
   setupReels();
   setupJourney();
-
-  function renderVsl(url) {
-    if (!url) {
-      const placeholder = document.createElement("div");
-      placeholder.className = "vsl-placeholder";
-      placeholder.innerHTML =
-        "<div><strong>Founder Overview — 2 min</strong><span>Drop your VSL embed URL in <code>index.html</code></span></div>";
-      return placeholder;
-    }
-
-    const youtube = url.match(
-      /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
-    );
-    if (youtube) {
-      const iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube.com/embed/" + youtube[1];
-      iframe.title = "Story&Post founder overview";
-      iframe.allow =
-        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      return iframe;
-    }
-
-    const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    if (vimeo) {
-      const iframe = document.createElement("iframe");
-      iframe.src = "https://player.vimeo.com/video/" + vimeo[1];
-      iframe.title = "Story&Post founder overview";
-      iframe.allow = "autoplay; fullscreen; picture-in-picture";
-      iframe.allowFullscreen = true;
-      return iframe;
-    }
-
-    const video = document.createElement("video");
-    video.src = url;
-    video.controls = true;
-    video.playsInline = true;
-    video.setAttribute("aria-label", "Story&Post founder overview");
-    return video;
-  }
 
   function openModal() {
     if (!modal) return;
