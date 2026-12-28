@@ -25,16 +25,23 @@ Open http://localhost:8080
 4. Branch: `main`, folder: `/ (root)`.
 5. Save. The `.nojekyll` file keeps Pages from running Jekyll.
 
-## Swap these two constants
+## Founder VSL
+
+The 3:07 founder overview sits directly under the hero:
+
+- Video: `assets/video/founder-vsl.mp4`
+- Poster: `assets/video/founder-vsl-poster.jpg`
+
+The player is a native HTML5 `<video>` with controls, `playsinline`, and `preload="metadata"`.
+
+## Swap the checkout URL
 
 Open `index.html` and edit the config block at the top of the file:
 
 ```js
-const VSL_EMBED_URL = "";
 const ONBOARDING_CHECKOUT_URL = "";
 ```
 
-- `VSL_EMBED_URL` — YouTube, Vimeo, or a direct `.mp4` URL for the founder overview.
 - `ONBOARDING_CHECKOUT_URL` — Stripe Payment Link or calendar/checkout URL for **Schedule Onboarding & Pay Setup Fee**.
 
 If `ONBOARDING_CHECKOUT_URL` is empty, the button opens a callback form that sends a `mailto:` to `chase@arringtonmedia.com`.
